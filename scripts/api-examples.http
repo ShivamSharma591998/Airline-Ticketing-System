@@ -1,0 +1,55 @@
+### Airline Ticketing System — API examples
+### Use with the VS Code "REST Client" extension or IntelliJ HTTP client.
+### Replace {{date}} with an in-window date whose weekday the flight operates on.
+
+@baseUrl = http://localhost:8080
+@date = 2026-07-13
+
+### List seeded airports
+GET {{baseUrl}}/api/airports
+
+### List seeded aircraft
+GET {{baseUrl}}/api/aircraft
+
+### List all schedules
+GET {{baseUrl}}/api/admin/schedules
+
+### Create a new schedule (back office)
+POST {{baseUrl}}/api/admin/schedules
+Content-Type: application/json
+
+{
+  "flightNumber": "XY950",
+  "sourceAirportCode": "DXB",
+  "destinationAirportCode": "SFO",
+  "departureTime": "01:30",
+  "arrivalTime": "07:10",
+  "arrivalDayOffset": 0,
+  "aircraftId": 3,
+  "daysOfOperation": ["MONDAY", "THURSDAY", "SUNDAY"]
+}
+
+### Search flights DXB -> JFK
+GET {{baseUrl}}/api/flights/search?source=DXB&destination=JFK&date={{date}}
+
+### Seat map for a flight instance (scheduleId 3 = XY201)
+GET {{baseUrl}}/api/flights/3/seatmap?date={{date}}
+
+### Create a booking (2 passengers)
+POST {{baseUrl}}/api/bookings
+Content-Type: application/json
+
+{
+  "scheduleId": 3,
+  "flightDate": "{{date}}",
+  "passengers": [
+    { "name": "Alice Traveler", "seat": "1A" },
+    { "name": "Bob Traveler",   "seat": "1B" }
+  ]
+}
+
+### Look up a booking by PNR (replace with a real PNR)
+GET {{baseUrl}}/api/bookings/ABC123
+
+### Cancel a booking by PNR (replace with a real PNR)
+POST {{baseUrl}}/api/bookings/ABC123/cancel

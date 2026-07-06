@@ -1,0 +1,10 @@
+target/
+.git/
+.idea/
+.junie/
+*.iml
+hld/
+lld/
+db/
+tests/
+*.md

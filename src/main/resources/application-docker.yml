@@ -1,0 +1,7 @@
+# Activated with SPRING_PROFILES_ACTIVE=docker (see docker-compose.yml).
+# Connection values come from environment variables injected by compose.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://db:5432/airline}
+    username: ${DB_USERNAME:airline}
+    password: ${DB_PASSWORD:airline}
